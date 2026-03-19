@@ -1,6 +1,6 @@
 # ChemReg MVP — Risk & Impact/Effort Maatriks
 
-See dokument jaotab ChemVault platvormi funktsionaalsused 2x2 maatriksisse, mis aitab prioritiseerida MVP (Minimum Viable Product) arendust. Maatriks põhineb kahel teljel:
+See dokument jaotab ChemReg platvormi funktsionaalsused 2x2 maatriksisse, mis aitab prioritiseerida MVP (Minimum Viable Product) arendust. Maatriks põhineb kahel teljel:
 
 - **Y-telg (Impact):** Kui suurt väärtust funktsioon loob kliendile ja ärile.
 - **X-telg (Effort/Risk):** Kui suur on arenduse keerukus, ajakulu ja tehniline risk.
