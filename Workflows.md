@@ -8,7 +8,7 @@ Allpool on lahti kirjutatud süsteemi kriitilised töövood, mis selgitavad, kui
 
 * Alustamine: Laborant logib sisse ja valib "Loo uus riskihinnang".
 
-* Malli valik: Süsteem pakub eeldefineeritud malle (nt "Laboritöö").
+* Malli valik: Süsteem pakub eeldefineeritud malle (Tootmine või ladu ).
 
 * Andmete sisestamine: Laborant täidab asukoha ja tööülesande kirjelduse.
 
