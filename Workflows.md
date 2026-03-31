@@ -1,4 +1,4 @@
-öövood (Workflows)
+Töövood (Workflows)
 
 Allpool on lahti kirjutatud süsteemi kriitilised töövood, mis selgitavad, kuidas andmed ja kasutajad süsteemis liiguvad.
 
