@@ -1,13 +1,13 @@
-# ChemReg presentation video script (2-3 min)
+# ChemReg presentation video script (2-4 min)
 
-Siin on kohene, ette loetav skript. Vorming on ajastatud plokkides: mida raagid ja mida samal ajal ekraanil naitad.
+Siin on ette loetav skript ajastatud plokkides. Iga plokk hoiab sama loogikat: mida raagid ja mida samal ajal naitad, et jutt oleks arusaadav nii tehnilisele kui mitte-tehnilisele kuulajale.
 
-## Pohiotsing: 2-3 min
+## Pohiskript: 2-3 min
 
 ### 0:00-0:20 - Sissejuhatus
 
 Raagi:
-"ChemReg on kemikaaliohutuse ja vastavuse halduse rakendus. Selle eesmarg on tuua kemikaaliinfo, SDS haldus ja riskihinnangud uhte keskkonda, et meeskond saaks teha kiiremaid ja kindlamaid otsuseid."
+"ChemReg aitab organisatsioonidel hoida kemikaaliohutuse infot uhes kohas, et inimeste toopaev oleks turvalisem ja otsused kindlamad. Meie eesmarg ei ole lihtsalt uus tarkvara, vaid selgem tooprotsess: kes mida kasutab, millised riskid on teada ja kus on alati viimane usaldusvaarne info."
 
 Naita:
 - Rakenduse avaleht voi login vaade.
@@ -16,7 +16,7 @@ Naita:
 ### 0:20-0:45 - Probleem ja vaartus
 
 Raagi:
-"Tanases toos on andmed tihti killustatud: failid, tabelid, meilivahetus. ChemReg aitab selle killustatuse asendada uhtse vooga, kus kriitiline info on leitav ja auditeeritav."
+"Praegu on paljudes meeskondades kemikaalidega seotud info killustatud eri failidesse, meilidesse ja tabelitesse. See teeb nii igapaevase too aeglasemaks kui ka auditi- ja vastutuskoha segasemaks. ChemReg koondab selle koik uhte voogu, nii et juhtkond naeb tervikpilti, ohutusspetsialist saab usaldada andmete ajakohasust ja tavakasutaja leiab vajaliku info kiiresti."
 
 Naita:
 - Dashboard vaade.
@@ -25,7 +25,7 @@ Naita:
 ### 0:45-1:25 - Hetkeseisu demo (mis on tana reaalselt olemas)
 
 Raagi:
-"Praegu on olemas frontendi route-karkass koos kaitstud vaadetega, dashboard ning peamiste moodulite UX alus. Backendis on olemas autentimise, kasutajahaldduse ja keemiatoodete CRUD endpointid."
+"Tanaseks on meil olemas toimiv rakenduse pohistruktuur: sisse logimine, avaleht ja peamiste moodulite liikumistee. See tahendab, et kasutaja saab juba aru, kuidas register, SDS haldus ja riskihinnangud hakkavad tervikuna koos tootama. Taustal on backendis olemas peamised teenused kasutajate ja kemikaaliandmete haldamiseks, ehk andmete salvestamine ja muutmine toimib juba kontrollitult."
 
 Naita:
 - Login -> Dashboard liikumine.
@@ -35,7 +35,7 @@ Naita:
 ### 1:25-1:55 - Tehniline ausus (mis on pooleli)
 
 Raagi:
-"Oluline aus markus: frontend login kasutab veel arendusreziimi demo-tokenit ega kutsu veel reaalset `/api/auth/login` endpointi. Samuti on testikate veel minimaalne ja deploy pipeline keskendub buildile ning juurutusele."
+"Oluline on ausalt valja oelda, mis on veel teel. Loginivaade kasutab hetkel arenduslahendust, seega loplik kasutaja autentimine ei ole veel loppuni uhendatud. Samuti on automaattestide maht veel algtasemel, mis tahendab, et enne iga suuremat juurutust teeme sihikindla parandusringi, et kvaliteet oleks stabiilne ja prognoositav."
 
 Naita:
 - Login lehel luhike viide arendusvoole.
@@ -44,7 +44,7 @@ Naita:
 ### 1:55-2:20 - Arhitektuur ja kaivitus
 
 Raagi:
-"Arhitektuur on klassikaline 3-kihiline setup: React frontend, Spring Boot backend, PostgreSQL andmebaas. Koik teenused kaivad Docker Compose'iga ning CI/CD deploy toimub GitHub Actionsi kaudu harule `dev`."
+"Tehniline arhitektuur on tahtlikult lihtne ja hooldatav: eraldi kasutajaliides, eraldi serveriloogika ja eraldi andmebaas. Praktikas annab see meile paindlikkuse uuendusi teha ilma, et kogu systeem korraga katki laheks. Kaivitamine on automatiseeritud Docker Compose'i ja GitHub Actionsi kaudu, mis teeb keskkondade halduse meeskonnale oluliselt selgemaks."
 
 Naita:
 - `docker-compose.yaml` kiire avamine.
@@ -53,18 +53,18 @@ Naita:
 ### 2:20-2:45 - Jargmised sammud ja lopp
 
 Raagi:
-"Jargmised konkreetsed sammud on frontendi ja backendi auth-integreerimine, test-workflow lisamine enne deployd ning MVP tuumavoogude samm-sammuline valmimine. Eesmarg on liikuda kiiresti, aga tehniliselt ausalt."
+"Jargmises etapis viime kokku kasutaja sisselogimise lopliku taustaloogikaga, laiendame testide ulatust ja viime MVP peamised toovoogud tootmisvalmis tasemele. Kui need sammud on tehtud, muutub kemikaaliohutuse haldus organisatsioonis oluliselt selgemaks: vaiksem otsingukulu, parem jalgitavus ja kindlam tooprotsess igale rollile."
 
 Naita:
 - README wiki navigeerimise plokk.
 - Wiki lehed `Workflows` ja `MVP`.
 
-## Valikuline pikendus (+30-60 s)
+## Valikuline pikendus (+45-75 s)
 
 ### 2:45-3:30 - Tehniline lisaplokk
 
 Raagi:
-"Kui vaadata pikemat plaani, siis fookus on kolmel liinil: esiteks autentimise uhtlustamine kogu API pinnal, teiseks testiautomaatika tostmine PR tasemele, ja kolmandaks SDS/riski voogude toomine placeholder-staatusest reaalseks tooprotsessiks."
+"Kui on aega natuke pikemalt avada, siis meie fookus pikeneb kolmele liinile. Esiteks viime autentimise koigis API kohtades samale tasemele, et ligipaas oleks uhtne ja turvaline. Teiseks tostame testiautomaatika PR tasemele, et probleemid tuleksid valja enne juurutust. Kolmandaks viime SDS ja riskihinnangute moodulid prototyybi staatusest reaalseks igapaevaseks toovahendiks."
 
 Naita:
 - `API-and-auth-status` lehe planeeritud jaotised.
@@ -73,7 +73,8 @@ Naita:
 
 ## Esitluse kontrollnimekiri
 
-- Ava eelnevalt jooksma frontend ja backend voi valmis demoekraanid.
-- Hoia Swagger tab avatuna kiireks API toenduseks.
-- Rauta koik "pooleli" punktid ausalt valja (auth integratsioon, testikate, MVP vood).
-- Loppeta alati konkreetsete jargmiste sammudega.
+- Ava enne salvestust frontend ja backend voi valmista ette stabiilsed demoekraanitabid.
+- Harjuta iga `Raagi` ploki teksti taislausetena, et kogu voog kestaks 2-4 minutit rahulikus tempos.
+- Hoia Swagger tab avatuna, et toestada lihtsalt "mis on juba toos" osa.
+- Utle pooleli punktid ausalt valja lihtsas keeles: autentimise loplik uhendus, testide laiendamine, MVP voogude valmimine.
+- Loppeta alati sama mustriga: mida teeme jargmisena, kellele see vaartust loob ja mis parast seda organisatsioonis paremaks muutub.
