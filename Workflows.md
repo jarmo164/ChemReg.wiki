@@ -1,66 +1,60 @@
-Töövood (Workflows)
+﻿# Workflows
 
-Allpool on lahti kirjutatud süsteemi kriitilised töövood, mis selgitavad, kuidas andmed ja kasutajad süsteemis liiguvad.
+See leht eristab, mis on praegu repo pohjal reaalselt kasutuses ja mis on planeeritud jargmisteks etappideks.
 
-1. Riskihinnangu töövoog 
+## Uhtne staatusemudel
 
-* See voog kirjeldab, kuidas luuakse uus riskihinnang.
+- `olemas` - toovoog tootab tanases koodibaasis.
+- `planeeritud` - toovoog ei ole veel valmis; lisatud on etapi marke.
+- Etapi margendid planeeritud toovoogudele:
+  - `MVP` - peab valmima esimeses tootavas versioonis.
+  - `jargmine etapp` - lisandub parast MVP tuuma.
+  - `visioon` - pikema perspektiivi siht.
 
-* Alustamine: Laborant logib sisse ja valib "Loo uus riskihinnang".
+## Praegu implementeeritud toovood
 
-* Malli valik: Süsteem pakub eeldefineeritud malle (Tootmine või ladu ).
+### CI/CD deploy workflow
 
-* Andmete sisestamine: Laborant täidab asukoha ja tööülesande kirjelduse.
+**Staatus:** `olemas`
 
-* Kemikaalide sidumine: Laborant otsib inventuurist kemikaalid. Süsteem tõmbab automaatselt SDS-ist GHS piktogrammid ja H/P-laused.
+- Kaivitub `push` sundmusel harule `dev`.
+- Teeb backendi buildi kasuga `./gradlew --no-daemon clean build -x test`.
+- Teeb frontendi buildi kasukudega `npm install` ja `npm run build`.
+- Loob deploy paketi, kopeerib selle SSH kaudu serverisse ja kaivitab serveris compose deploy sammud.
 
-* Meetmete valik: Valitakse tehnilised, administratiivsed ja isikukaitsevahendite (PPE) kontrollmeetmed.
+Allikas: `.github/workflows/deploy.yml`.
 
-* Riskireiting: Laborant hindab riski enne ja pärast meetmeid 5x5 maatriksil.
+### Rakenduse kaivitus Docker Compose'iga
 
-* Esitamine: Hinnang esitatakse kinnitamiseks (staatus muutub "Ülevaatusel").
+**Staatus:** `olemas`
 
-2. SDS Üleslaadimise ja Töötluse töövoog (Taustaprotsess)
+- Teenused: `frontend`, `backend`, `db`.
+- `backend` soltub `db` teenusest.
+- `frontend` soltub `backend` teenusest.
+- Keskkonnamuutujad maaravad pordid, andmebaasi kasutaja/parooli ja konteinerite nimed.
 
-See voog näitab asünkroonset failitöötlust.
+Allikas: `docker-compose.yaml`.
 
-* Üleslaadimine: Töökeskkonnajuht laadib üles uue SDS PDF-faili.
+## Planeeritud toovood
 
-* Salvestamine: Fail salvestatakse S3-hoidlasse ja andmebaasi luuakse kirje (staatus: Töötlemisel).
+### Riskihinnangu taielik toovoog
 
-* Järjekord: Süsteem lisab töötlusülesande BullMQ järjekorda.
+**Staatus:** `planeeritud` (`jargmine etapp`)
 
-* Ekstraheerimine (Worker): Taustaprotsess loeb PDF-i, teeb vajadusel OCR-i ja eraldab CAS numbrid, ohuklassid ning H-laused.
+- Riskihinnangu loomine, labivaatus ja kinnitusring on tootesihis, kuid mitte praeguses koodibaasis valmis voog.
 
-* Indekseerimine: Eraldatud tekst saadetakse OpenSearchi kiireks otsinguks.
+### SDS andmete automaatne tootlemine
 
-* Lõpetamine: Staatus muutub Aktiivne ja kasutajale saadetakse teavitus.
+**Staatus:** `planeeritud` (`visioon`)
 
-3. Mitmeastmeline Kinnitusvoog
+- OCR/AI andmete eraldus, taustatootlusjarjekorrad ja taistekstiindekseerimine on planeeritud arengusuund.
 
-Kuidas riskihinnangud või uued kemikaalid saavad heakskiidu.
+### Mitmeastmeline kinnitusahel ja teavitused
 
-* Käivitus: Dokument esitatakse kinnitamiseks.
+**Staatus:** `planeeritud` (`jargmine etapp`)
 
-* Esimene tase (EHS Juht): Süsteem saadab teavituse EHS juhile.
+- Mitme rolli kinnitusprotsess, sundmuspohised teavitused ja raportite automaatne lukustamine on planeeritud, mitte valmis.
 
-*    Tagasilükkamine: EHS juht lisab kommentaari, staatus muutub "Mustand" ja koostaja saab teavituse.
+## Markus tehnoloogiavaidete kohta
 
-*    Kinnitamine: EHS juht kinnitab.
-
-* Teine tase (Osakonnajuht): Kui ahel nõuab, läheb teavitus järgmisele juhile.
-
-* Lõpetamine: Pärast viimast kinnitust genereeritakse automaatselt PDF-raport ja dokument lukustatakse.
-
-4. Admini töövoog (Kasutajahaldus)
-
-Kuidas uued kasutajad süsteemi pääsevad.
-
-* Kutse loomine: Admin sisestab uue kasutaja e-maili ja määrab rolli (nt Site Manager).
-
-* Süsteemi tegevus: Luuakse kirje staatusega Kutsutud ja saadetakse unikaalse lingiga e-mail.
-
-* Aktiveerimine: Kasutaja klikib lingil, määrab parooli.
-
-* Valmis: Konto staatus muutub Aktiivne ja kasutaja suunatakse töölauale.
-
+Selles repos ei ole hetkel eraldi implementeeritud S3, BullMQ ega OpenSearch tootmiskasutust. Kui need lisanduvad, tuleb see leht uuendada "Praegu implementeeritud toovood" sektsiooni.

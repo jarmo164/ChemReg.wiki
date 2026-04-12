@@ -1,4 +1,44 @@
+﻿# ChemReg Wiki
 
-- Userstories
+ChemReg wiki koondab projekti tehnilise hetkeseisu, tooteprioriteedid ja töövood.
 
-Branchi nimed     feature/issue number -  issue nimi     näide -- feature/4-db-migrations
+## Navigeerimine
+
+- [Source assignment](Source-assignment.md) - algdokument kui lahteulesanne ja nouete kaardistus.
+- [Technical overview](Technical-overview.md) - arhitektuur, stack ja implementatsiooni piirid.
+- [Deployment](Deployment.md) - deploy protsess, secretid ja operatiivsed markused.
+- [Server runbook](Server-runbook.md) - serveri runtime seis, logid, backup ja turvakontroll.
+- [API and auth status](API-and-auth-status.md) - endpointid, autentimise tegelik seis ja piirangud.
+- [Testing status](Testing-status.md) - testide hetkeseis, CI katvus ja lahiaja testibaas.
+- [Workflows](Workflows.md) - reaalselt toimivad ja planeeritud toovood.
+- [MVP](MVP.md) - prioriteedid faaside loikes.
+- [User stories](User-stories.md) - kasutuslood aktsepteerimiskriteeriumidega.
+
+## Projekti hetkeseis
+
+### Praegu olemas
+
+- Frontend: React 19 + MUI 7 (`frontend/package.json`).
+- Backend: Java 21 + Spring Boot 4.0.3 + Flyway (`backend/build.gradle.kts`).
+- Andmebaas: PostgreSQL Docker Compose koosseisus (`docker-compose.yaml`).
+- CI/CD: deploy workflow `push` peale harusse `dev` (`.github/workflows/deploy.yml`).
+
+### Planeeritud / target state
+
+- Sugavam API-integratsioon frontendis (praegu osaliselt demo-andmetega vaated).
+- Laiem ariloogika katvus riskihinnangu ja SDS automaattootluse voogudes.
+- Eraldi test-workflow'd, mis kaivitavad automaattestid enne deployd.
+
+## Testide ja kvaliteedi markus
+
+- Deploy pipeline jatab backendi testid vahele (`-x test`).
+- Frontendis builditakse, kuid deploy workflow ei kaivita `npm test`.
+- Tulemus: praegune pipeline valideerib peamiselt build + juurutus terviklikkust.
+
+## Peamised toeallikad repos
+
+- `.github/workflows/deploy.yml`
+- `backend/build.gradle.kts`
+- `backend/src/main/resources/db/migration`
+- `frontend/src`
+- `docker-compose.yaml`
