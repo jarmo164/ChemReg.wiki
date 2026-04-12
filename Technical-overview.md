@@ -24,6 +24,7 @@ flowchart LR
 - React `^19.2.4`
 - React Router DOM `^7.13.2`
 - MUI `^7.3.9`
+- Tailwind CSS `^3.4.19`
 - Build tooriist: `react-scripts` `5.0.1`
 - Deploy workflow Node.js versioon: `20`
 
@@ -66,8 +67,8 @@ Allikas: `docker-compose.yaml`.
 
 - Turbekiht vajab taitmist, et katta autentimine ja autoriseerimine uhtlaselt
 - Sessiooni ja tokeni elutsukli terviklahendus on jargmises arendusfaasis
-- Frontendi autentimisvoog vajab taielikku integreerimist backendi autentimisteenusega
-- Frontendi API kliendikiht on laiendamisel
+- Frontendi autentimisvoog on backend loginiga uhendatud, kuid auth-andmete mudel on praegu lihtsustatud (`loggedInAt` localStorage tokenina)
+- Frontendi API kliendikiht on olemas, kuid vajab keskset tokeni uuenduse/401 taastumise lahendust
 
 Detailne kaardistus: [API and auth status](API-and-auth-status.md).
 
@@ -81,7 +82,7 @@ Detailne kaardistus: [API and auth status](API-and-auth-status.md).
 ### Planeeritud / target state
 
 - Laiendada API katvus vastavaks olemasolevale andmemudelile (SDS, risk, inventuur, kinnitused, raportid)
-- Viia frontend samm-sammult demo-authilt reaalse API sessiooni/tokeni kasutusele
+- Viia frontend samm-sammult lihtsustatud auth mudelilt reaalse API sessiooni/tokeni kasutusele
 
 ## CI/CD tehniline kokkuvote
 

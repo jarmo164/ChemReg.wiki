@@ -43,13 +43,14 @@ Kaetud on ainult koodibaasis reaalselt olemasolev:
 ### Praegu olemas
 
 - Route-level kaitse kasutab localStorage-pohist `RequireAuth` kontrolli
-- Login ekraan kasutab ajutist arenduslogikat
+- Login ekraan kutsub reaalselt backendi endpointi `POST /api/auth/login` (`frontend/src/api/auth.ts`)
+- Frontendis on olemas uldine `fetch`-pohine API kliendikiht (`frontend/src/api/apiClient.ts`)
 
 ### Praegu puudub
 
-- Reaalne login-kutse backendi `/api/auth/login`
-- Uldine API klient (`fetch`/`axios`) backendiga suhtluseks
-- Pidev sessiooni haldus backend response'i pohjal
+- Uhtne ja turvaline sessiooni/tokeni mudel (praegu salvestatakse localStorage'sse `loggedInAt`)
+- Uldine auth vea- ja taastelogimise strateegia (nt keskne 401 kaitlus, tokeni uuendus)
+- Endpointi-pohine autoriseerimisreeglite katvus kogu API pinnal
 
 ## OpenAPI/Swagger
 

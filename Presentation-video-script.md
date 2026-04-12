@@ -35,10 +35,10 @@ Naita:
 ### 1:25-1:55 - Tehniline ausus (mis on pooleli)
 
 Raagi:
-"Oluline on ausalt valja oelda, mis on veel teel. Loginivaade kasutab hetkel arenduslahendust, seega loplik kasutaja autentimine ei ole veel loppuni uhendatud. Samuti on automaattestide maht veel algtasemel, mis tahendab, et enne iga suuremat juurutust teeme sihikindla parandusringi, et kvaliteet oleks stabiilne ja prognoositav."
+"Oluline on ausalt valja oelda, mis on veel teel. Login on juba backendi `/api/auth/login` endpointiga uhendatud, aga sessiooni/tokeni mudel on veel lihtsustatud ja vajab tugevamat terviklahendust. Samuti on automaattestide maht veel algtasemel, mis tahendab, et enne iga suuremat juurutust teeme sihikindla parandusringi, et kvaliteet oleks stabiilne ja prognoositav."
 
 Naita:
-- Login lehel luhike viide arendusvoole.
+- Login vaade + wiki viide auth kitsaskohtadele.
 - Wiki lehed: `API-and-auth-status` ja `Testing-status`.
 
 ### 1:55-2:20 - Arhitektuur ja kaivitus

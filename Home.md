@@ -12,6 +12,7 @@ ChemReg wiki koondab projekti tehnilise hetkeseisu, tooteprioriteedid ja töövo
 - [Testing status](Testing-status.md) - testide hetkeseis, CI katvus ja lahiaja testibaas.
 - [Workflows](Workflows.md) - reaalselt toimivad ja planeeritud toovood.
 - [MVP](MVP.md) - prioriteedid faaside loikes.
+- [Presentation video script](Presentation-video-script.md) - 2-4 min esitlusskript koos demo-jarguga.
 - [User stories](User-stories.md) - kasutuslood aktsepteerimiskriteeriumidega.
 
 ## Projekti hetkeseis
@@ -25,7 +26,7 @@ ChemReg wiki koondab projekti tehnilise hetkeseisu, tooteprioriteedid ja töövo
 
 ### Planeeritud / target state
 
-- Sugavam API-integratsioon frontendis (praegu osaliselt demo-andmetega vaated).
+- Sugavam API-integratsioon frontendis (auth on uhendatud, kuid sessiooni/tokeni terviklahendus vajab laiendamist).
 - Laiem ariloogika katvus riskihinnangu ja SDS automaattootluse voogudes.
 - Eraldi test-workflow'd, mis kaivitavad automaattestid enne deployd.
 
