@@ -11,14 +11,10 @@ See leht kirjeldab praegu kasutuses olevat deploy protsessi vastavalt failile `.
 
 ## Vajalikud GitHub secretid
 
-Deploy workflow eeldab jargmisi vaartusi:
+Deploy workflow kasutab vajalikke CI/CD secret'e, mida hallatakse ainult repository seadetes.
+Avalikus dokumentatsioonis ei avaldata secretite taielikku nimekirja ega vaartuste formaate.
 
-- `SSH_USER`
-- `SSH_PRIVATE_KEY`
-- `SERVER_IP`
-- `ENV_FILE`
-
-Lisaks kasutab workflow serveris deploy kataloogi `~/chemreg`.
+Serveri keskkonnaseaded hoitakse eraldi turvalises konfiguratsioonis.
 
 ## CI etapid enne serverisse deployd
 
@@ -28,20 +24,16 @@ Lisaks kasutab workflow serveris deploy kataloogi `~/chemreg`.
 4. Node 20 seadistamine.
 5. Frontendi soltuvuste paigaldus (`npm install`).
 6. Frontendi build (`npm run build`).
-7. SSH votme seadistus ja uhenduse kontroll.
-8. `.env` faili loomine secretist `ENV_FILE`.
-9. `deployment.tar.gz` loomine (`backend`, `frontend`, `docker-compose.yaml`, `.env`).
+7. Turvalise deploy uhenduse ettevalmistus.
+8. Keskkonnakonfiguratsiooni rakendamine.
+9. Deploy artefakti koostamine.
 
 ## Serveris tehtavad sammud
 
-1. Loob (vajadusel) deploy kausta `~/chemreg`.
-2. Toob ule uue `deployment.tar.gz`.
-3. Peatab olemasolevad konteinerid (`docker compose down` voi `docker-compose down`).
-4. Eemaldab vanad `backend` ja `frontend` kaustad.
-5. Puhastab Docker cache (`docker builder prune -af`, `docker system prune -af`).
-6. Pakib uue arhiivi lahti.
-7. Buildib `frontend` ja `backend` pildid `--no-cache` valikuga.
-8. Kaivitab teenused `up -d --force-recreate`.
+1. Valmistatakse ette uus deploy versioon serveris.
+2. Rakendatakse uuendatud artefaktid kontrollitud kaivitusvooga.
+3. Taaskaivitatakse teenused, et uus versioon joustuks.
+4. Tehakse jarelkontroll, et teenused oleksid toos.
 
 ## CI piirangud ja moju
 
@@ -51,7 +43,7 @@ Lisaks kasutab workflow serveris deploy kataloogi `~/chemreg`.
 
 ## Operatiivne markus
 
-Agressiivne Docker puhastus vahendab vanade cache'de pohjustatud ebastabiilsust, kuid voib deploy aega pikendada.
+Agressiivne keskkonna puhastus voib vahendada vana cache moju, kuid voib deploy aega pikendada.
 
 Serveri jooksva seisundi, logide, backup/restore ja turvakontrolli detailid on koondatud eraldi runbooki, et deploy protsess ja operatiivne haldus oleksid lahutatud.
 

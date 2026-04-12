@@ -13,45 +13,37 @@ Kaetud on ainult koodibaasis reaalselt olemasolev:
 
 ### Auth
 
-- `POST /api/auth/login`
-- Request: `tenantId`, `email`, `password`
-- Response: `authenticated`, `message`, `loggedInAt`, `user`
+- Autentimise endpoint on olemas (`/api/auth/*`).
+- Sisend-väljund skeemid on dokumenteeritud koodis ja OpenAPI vaates.
 
 ### User
 
-- `POST /api/users`
-- Loob uue kasutaja
+- Kasutajahaldus on osaliselt rakendatud (`/api/users` perekond).
 
 ### Chemical products
 
-- `GET /api/chemical-products`
-- `GET /api/chemical-products/{id}`
-- `POST /api/chemical-products`
-- `PUT /api/chemical-products/{id}`
-- `DELETE /api/chemical-products/{id}`
+- Keemiatoodete moodulil on CRUD endpointid (`/api/chemical-products`).
 
 ## Auth tehniline seis
 
 ### Praegu olemas
 
 - Paroolide hashimine/verify toimub `PasswordEncoder` (BCrypt) kaudu
-- Loginis on account lockout:
-  - max `5` ebaonnestunud katset
-  - lock kestus `15` minutit
+- Login sisaldab baas-kaitseid (nt ebaonnestunud katsete piiramine)
 - Inaktiivne kasutaja blokeeritakse loginis
 
 ### Praegu puudub
 
-- Spring Security HTTP kaitsekiht (`SecurityFilterChain` vms)
-- Tokeni valjastus (JWT/access token) login vastuses
-- Endpointide rollipohine ligipaasu kontroll API servas
+- API turbekiht vajab laiendamist, et katta autentimine ja autoriseerimine uhtselt kogu HTTP pinnal
+- Sessiooni/tokeni haldus vajab yhtset rakendamist frontend-backend vahel
+- Ligipaasupoliitikad endpointidel vajavad laiendamist
 
 ## Frontend ja API integratsiooni seis
 
 ### Praegu olemas
 
 - Route-level kaitse kasutab localStorage-pohist `RequireAuth` kontrolli
-- Login ekraan salvestab demo-tokeni kujul `demo:<email>`
+- Login ekraan kasutab ajutist arenduslogikat
 
 ### Praegu puudub
 
@@ -61,15 +53,12 @@ Kaetud on ainult koodibaasis reaalselt olemasolev:
 
 ## OpenAPI/Swagger
 
-- Swagger UI: `/swagger-ui.html`
-- Swagger UI (valisvork): `https://chemreg.zapto.org/swagger-ui.html`
-- OpenAPI JSON: `/v3/api-docs`
-
-Lokaalsed teed on konfigureeritud `application-local.yaml` failis; valisvorgu URL on kasutatav internetist.
+- OpenAPI dokumentatsioon on arenduskeskkonnas saadaval.
+- Avaliku keskkonna dokumentatsiooni avaldamine toimub vastavalt juurdepaaasu poliitikale.
 
 ## Planeeritud / target state
 
-- Rakendada API servas HTTP turve (auth + authorization)
+- Rakendada API servas yhtlane HTTP turve (auth + authorization)
 - Lisada token/session valjastus loginisse ning frontendi vastav tarbimine
 - Laiendada endpointide katvus andmemudeli ulatusse (SDS, riskihinnang, inventuur, kinnitused, raportid)
 

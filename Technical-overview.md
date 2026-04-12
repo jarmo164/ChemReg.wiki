@@ -36,16 +36,16 @@ Allikad: `frontend/package.json`, `.github/workflows/deploy.yml`.
 - Spring Data JPA + Validation
 - Flyway + PostgreSQL driver
 - OpenAPI UI (`springdoc-openapi-starter-webmvc-ui:3.0.2`)
-- Security kihis on hetkel kasutusel ainult `spring-security-crypto` (parooli hashimine), mitte HTTP turbekonfiguratsioon
+- Security kihis on kasutusel parooli hashimine; HTTP turbekonfiguratsiooni ulatus on toos
 
 Allikas: `backend/build.gradle.kts`.
 
 ### Andmebaas ja orkestreerimine
 
-- PostgreSQL versioon tuleb `.env` muutujast `POSTGRES_VERSION`
+- PostgreSQL versioon tuleb keskkonnakonfiguratsioonist
 - Teenused: `db`, `backend`, `frontend`
-- `backend` kasutab `SPRING_DATASOURCE_*` keskkonnamuutujaid ja kuulab konteineris pordil `8080`
-- `frontend` kuulab konteineris pordil `3000`
+- `backend` kasutab `SPRING_DATASOURCE_*` keskkonnamuutujaid
+- `frontend` ja `backend` teenused on konteinerites orkestreeritud
 
 Allikas: `docker-compose.yaml`.
 
@@ -57,17 +57,17 @@ Allikas: `docker-compose.yaml`.
   - `POST /api/auth/login`
   - `POST /api/users`
   - `GET/POST/PUT/DELETE /api/chemical-products`
-- Login on serveripoolne (kontrollib tenant + email + parool, failed-attempt lockout `5` katse ja `15` min lock)
+- Login on serveripoolne ning sisaldab baaskaitseid
 - OpenAPI teed:
-  - Swagger UI: `/swagger-ui.html`
-  - API docs: `/v3/api-docs`
+  - Interaktiivne dokumentatsiooni vaade
+  - Masinloetav API kirjelduse vaade
 
 ### Piirangud praegu
 
-- Puudub Spring Security HTTP filter/auditud auth middleware (nt `SecurityFilterChain`)
-- Login vastus ei tagasta tokenit; vastus annab `authenticated`, `message`, `loggedInAt`, `user`
-- Frontend login kasutab endiselt demo-auth loogikat (`TODO: Replace with real API auth`) ja ei kutsu backendi `/api/auth/login` endpointi
-- Frontendis puuduvad hetkel backend API `fetch`/`axios` kutsed `frontend/src` all
+- Turbekiht vajab taitmist, et katta autentimine ja autoriseerimine uhtlaselt
+- Sessiooni ja tokeni elutsukli terviklahendus on jargmises arendusfaasis
+- Frontendi autentimisvoog vajab taielikku integreerimist backendi autentimisteenusega
+- Frontendi API kliendikiht on laiendamisel
 
 Detailne kaardistus: [API and auth status](API-and-auth-status.md).
 
@@ -89,7 +89,7 @@ Detailne kaardistus: [API and auth status](API-and-auth-status.md).
 - Trigger: `push` harule `dev`
 - Backend build: `./gradlew --no-daemon clean build -x test`
 - Frontend build: `npm install` + `npm run build`
-- Deploy mehhanism: SSH + `deployment.tar.gz` + serveris `docker compose up -d --force-recreate`
+- Deploy mehhanism: paketipohine uuendus serverisse koos teenuste taaskaivitusega
 - Testid deploy torus:
   - backend testid jaetakse vahele (`-x test`)
   - frontend testisammu (`npm test`) ei ole
