@@ -11,6 +11,7 @@ ChemReg wiki koondab projekti tehnilise hetkeseisu, tooteprioriteedid ja töövo
 - [API and auth status](API-and-auth-status.md) - endpointid, autentimise tegelik seis ja piirangud.
 - [Testing status](Testing-status.md) - testide hetkeseis, CI katvus ja lahiaja testibaas.
 - [Workflows](Workflows.md) - reaalselt toimivad ja planeeritud toovood.
+- [Issue template](Issue-template.md) - soovitatud GitHub issue kuju, et Koodikratt saaks töö kiiresti ja selgelt ette võtta.
 - [MVP](MVP.md) - prioriteedid faaside loikes.
 - [Presentation video script](Presentation-video-script.md) - 2-4 min esitlusskript koos demo-jarguga.
 - [User stories](User-stories.md) - kasutuslood aktsepteerimiskriteeriumidega.
