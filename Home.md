@@ -11,3 +11,4 @@ ChemRegi wiki peegeldab nüüd repo tegelikku seisu `test` branchil.
 - [Workflows](Workflows.md)
 - [Source assignment](Source-assignment.md)
 - [Server runbook](Server-runbook.md)
+- [Esitlus](Esitlus.md)
