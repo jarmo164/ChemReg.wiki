@@ -1,100 +1,35 @@
-﻿# Technical overview
+# Technical overview
 
-See leht kirjeldab ChemReg tehnilist tervikpilti vastavalt repo praegusele seisule.
+## Canonical implementation stack
+- Frontend: React 19 + React Router 7 + MUI 7
+- Backend: Java 21 + Spring Boot 4 (WebMVC, Validation, JPA, Security)
+- Database: PostgreSQL 17
+- Schema management: Flyway
+- API docs: Springdoc OpenAPI / Swagger UI
+- PDF parsing: Apache PDFBox 3
+- Local/dev orchestration: Docker Compose
 
-## Arhitektuur
+## Architecture
+ChemReg töötab SPA + REST + Postgres kihistusena:
+1. React SPA haldab route'e, sessiooni ja API kutsed.
+2. Spring Boot teenus teeb valideerimise, autoriseerimise ja domeeniloogika.
+3. PostgreSQL salvestab tenant-scoped andmed.
+4. SDS failihoidla kasutab praegu lokaalset storage contractit.
 
-```mermaid
-flowchart LR
-  FE[Frontend React]
-  BE[Backend Spring Boot]
-  DB[(PostgreSQL)]
-  GHA[GitHub Actions Deploy]
-  SRV[Deploy server]
+## What is real today
+- auth login/refresh/logout API olemas
+- frontend access/refresh token session handling olemas
+- user CRUD baas olemas
+- chemical product CRUD olemas koos SDS/inventory downstream väljadega
+- SDS list/detail/create/update live API slice olemas
+- SDS file upload/download/preview/versioning olemas
+- SDS PDF assistive extraction olemas tekstipõhiste PDF-ide jaoks
+- inventory/location end-to-end baasvoog olemas
+- frontendis on mini-SDS editor + GPV chemical card preview flow
 
-  FE --> BE
-  BE --> DB
-  GHA --> SRV
-```
-
-## Stack ja versioonid
-
-### Frontend
-
-- React `^19.2.4`
-- React Router DOM `^7.13.2`
-- MUI `^7.3.9`
-- Tailwind CSS `^3.4.19`
-- Build tooriist: `react-scripts` `5.0.1`
-- Deploy workflow Node.js versioon: `20`
-
-Allikad: `frontend/package.json`, `.github/workflows/deploy.yml`.
-
-### Backend
-
-- Java `21`
-- Spring Boot `4.0.3`
-- Spring Data JPA + Validation
-- Flyway + PostgreSQL driver
-- OpenAPI UI (`springdoc-openapi-starter-webmvc-ui:3.0.2`)
-- Security kihis on kasutusel parooli hashimine; HTTP turbekonfiguratsiooni ulatus on toos
-
-Allikas: `backend/build.gradle.kts`.
-
-### Andmebaas ja orkestreerimine
-
-- PostgreSQL versioon tuleb keskkonnakonfiguratsioonist
-- Teenused: `db`, `backend`, `frontend`
-- `backend` kasutab `SPRING_DATASOURCE_*` keskkonnamuutujaid
-- `frontend` ja `backend` teenused on konteinerites orkestreeritud
-
-Allikas: `docker-compose.yaml`.
-
-## API ja auth tehniline seis
-
-### Praegu olemas
-
-- Backend REST endpointid:
-  - `POST /api/auth/login`
-  - `POST /api/users`
-  - `GET/POST/PUT/DELETE /api/chemical-products`
-- Login on serveripoolne ning sisaldab baaskaitseid
-- OpenAPI teed:
-  - Interaktiivne dokumentatsiooni vaade
-  - Masinloetav API kirjelduse vaade
-
-### Piirangud praegu
-
-- Turbekiht vajab taitmist, et katta autentimine ja autoriseerimine uhtlaselt
-- Sessiooni ja tokeni elutsukli terviklahendus on jargmises arendusfaasis
-- Frontendi autentimisvoog on backend loginiga uhendatud, kuid auth-andmete mudel on praegu lihtsustatud (`loggedInAt` localStorage tokenina)
-- Frontendi API kliendikiht on olemas, kuid vajab keskset tokeni uuenduse/401 taastumise lahendust
-
-Detailne kaardistus: [API and auth status](API-and-auth-status.md).
-
-## Andmemudeli ulatus vs API ulatus
-
-### Praegu olemas
-
-- Flyway migratsioonid (`V1..V3`) loovad laia domeenimudeli (nt users, chemicals, inventory, risk_assessments, approvals, incidents, suppliers)
-- Avalik API kiht katab hetkel ainult auth + kasutaja loomise + chemical product CRUD osa
-
-### Planeeritud / target state
-
-- Laiendada API katvus vastavaks olemasolevale andmemudelile (SDS, risk, inventuur, kinnitused, raportid)
-- Viia frontend samm-sammult lihtsustatud auth mudelilt reaalse API sessiooni/tokeni kasutusele
-
-## CI/CD tehniline kokkuvote
-
-- Deploy workflow: `.github/workflows/deploy.yml`
-- Trigger: `push` harule `dev`
-- Backend build: `./gradlew --no-daemon clean build -x test`
-- Frontend build: `npm install` + `npm run build`
-- Deploy mehhanism: paketipohine uuendus serverisse koos teenuste taaskaivitusega
-- Testid deploy torus:
-  - backend testid jaetakse vahele (`-x test`)
-  - frontend testisammu (`npm test`) ei ole
-
-Detailne kirjeldus:
-- [Deployment](Deployment.md)
-- [Testing status](Testing-status.md)
+## What is not yet complete
+- scanned PDF / OCR ingestion
+- risk assessment approval lifecycle
+- backend-generated official PDF/report outputs
+- tugev E2E suite
+- laiem integration test kate

@@ -1,56 +1,36 @@
-﻿# Deployment
+# Deployment
 
-See leht kirjeldab praegu kasutuses olevat deploy protsessi vastavalt failile `.github/workflows/deploy.yml`.
+## CI gate expectation
+Deploy peaks jooksma alles pärast:
+- backend build + vajalikud testid
+- frontend testid
+- frontend production build
 
-## Millal deploy kaivitub
+## Current delivery shape
+GitHub Actions workflow pakib backendi + frontendi ja deployb need SSH kaudu target hosti.
 
-- Workflow nimi: `Build and Deploy`
-- Trigger: `push`
-- Haru: `dev`
-- Runner: `ubuntu-latest`
+## Backend image caveat
+Praegune backendi Docker image kopeerib sisse hostis eelnevalt builditud jar'i (`build/libs/*.jar`).
+See tähendab, et enne `docker compose up --build` või deploy image buildi peab backendis olema tehtud:
 
-## Vajalikud GitHub secretid
+```bash
+cd backend
+./gradlew bootJar
+```
 
-Deploy workflow kasutab vajalikke CI/CD secret'e, mida hallatakse ainult repository seadetes.
-Avalikus dokumentatsioonis ei avaldata secretite taielikku nimekirja ega vaartuste formaate.
+See on ajutine praktiline lahendus, et deploy ei sõltuks iga kord container-buildi sees Gradle võrgujooksust.
 
-Serveri keskkonnaseaded hoitakse eraldi turvalises konfiguratsioonis.
+## Required environment/secrets
+- database credentials
+- JWT issuer/secret/expiry settings
+- frontend API base URL
+- SSH deploy credentials
 
-## CI etapid enne serverisse deployd
-
-1. Repo checkout.
-2. JDK 21 seadistamine.
-3. Backendi build (`./gradlew --no-daemon clean build -x test`).
-4. Node 20 seadistamine.
-5. Frontendi soltuvuste paigaldus (`npm install`).
-6. Frontendi build (`npm run build`).
-7. Turvalise deploy uhenduse ettevalmistus.
-8. Keskkonnakonfiguratsiooni rakendamine.
-9. Deploy artefakti koostamine.
-
-## Serveris tehtavad sammud
-
-1. Valmistatakse ette uus deploy versioon serveris.
-2. Rakendatakse uuendatud artefaktid kontrollitud kaivitusvooga.
-3. Taaskaivitatakse teenused, et uus versioon joustuks.
-4. Tehakse jarelkontroll, et teenused oleksid toos.
-
-## CI piirangud ja moju
-
-- Backendi testid jaetakse deploy buildis vahele (`-x test`).
-- Frontendi teste deploy workflow ei kaivita (`npm test` puudub).
-- Seega on workflow peamine eesmark edukas build + juurutus, mitte taielik automaatne testivaliidatsioon.
-
-## Operatiivne markus
-
-Agressiivne keskkonna puhastus voib vahendada vana cache moju, kuid voib deploy aega pikendada.
-
-Serveri jooksva seisundi, logide, backup/restore ja turvakontrolli detailid on koondatud eraldi runbooki, et deploy protsess ja operatiivne haldus oleksid lahutatud.
-
-## Seotud lehed
-
-- [Server runbook](Server-runbook.md)
-- [Technical overview](Technical-overview.md)
-- [API and auth status](API-and-auth-status.md)
-- [Testing status](Testing-status.md)
-- [Workflows](Workflows.md)
+## Clean-environment rehearsal
+Before calling ChemReg ready, rehearse on a clean environment:
+1. fresh database
+2. run migrations
+3. run backend/frontend build
+4. build backend jar before compose/image build
+5. log in with seeded or created user
+6. verify SDS upload -> extract -> review happy path

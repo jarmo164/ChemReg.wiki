@@ -1,60 +1,27 @@
-﻿# Workflows
+# Workflows
 
-See leht eristab, mis on praegu repo pohjal reaalselt kasutuses ja mis on planeeritud jargmisteks etappideks.
+## MVP critical workflow order
+1. Login and session refresh
+2. SDS create / upload / extract / review / save
+3. Chemical product register management
+4. Inventory and location handling
+5. Risk assessment and approval
 
-## Uhtne staatusemudel
+ChemReg ei ole ready, kui ainult ekraanid eksisteerivad ilma persisted ja authorized end-to-end voota.
 
-- `olemas` - toovoog tootab tanases koodibaasis.
-- `planeeritud` - toovoog ei ole veel valmis; lisatud on etapi marke.
-- Etapi margendid planeeritud toovoogudele:
-  - `MVP` - peab valmima esimeses tootavas versioonis.
-  - `jargmine etapp` - lisandub parast MVP tuuma.
-  - `visioon` - pikema perspektiivi siht.
+## SDS source-document-first workflow
+1. Ava SDS management.
+2. Loo uus SDS kirje või vali olemasolev.
+3. Attachi originaalne SDS PDF.
+4. Käivita extraction.
+5. Vaata üle auto-prefillitud mini-SDS väljad.
+6. Paranda käsitsi kõik kahtlased kohad.
+7. Salvesta lõplik SDS.
+8. Vajadusel ava sama kirje pealt PDF preview/download.
+9. Soovi korral genereeri GPV A4 chemical card preview.
 
-## Praegu implementeeritud toovood
-
-### CI/CD deploy workflow
-
-**Staatus:** `olemas`
-
-- Kaivitub `push` sundmusel harule `dev`.
-- Teeb backendi buildi kasuga `./gradlew --no-daemon clean build -x test`.
-- Teeb frontendi buildi kasukudega `npm install` ja `npm run build`.
-- Loob deploy paketi, kopeerib selle SSH kaudu serverisse ja kaivitab serveris compose deploy sammud.
-
-Allikas: `.github/workflows/deploy.yml`.
-
-### Rakenduse kaivitus Docker Compose'iga
-
-**Staatus:** `olemas`
-
-- Teenused: `frontend`, `backend`, `db`.
-- `backend` soltub `db` teenusest.
-- `frontend` soltub `backend` teenusest.
-- Keskkonnamuutujad maaravad pordid, andmebaasi kasutaja/parooli ja konteinerite nimed.
-
-Allikas: `docker-compose.yaml`.
-
-## Planeeritud toovood
-
-### Riskihinnangu taielik toovoog
-
-**Staatus:** `planeeritud` (`jargmine etapp`)
-
-- Riskihinnangu loomine, labivaatus ja kinnitusring on tootesihis, kuid mitte praeguses koodibaasis valmis voog.
-
-### SDS andmete automaatne tootlemine
-
-**Staatus:** `planeeritud` (`visioon`)
-
-- OCR/AI andmete eraldus, taustatootlusjarjekorrad ja taistekstiindekseerimine on planeeritud arengusuund.
-
-### Mitmeastmeline kinnitusahel ja teavitused
-
-**Staatus:** `planeeritud` (`jargmine etapp`)
-
-- Mitme rolli kinnitusprotsess, sundmuspohised teavitused ja raportite automaatne lukustamine on planeeritud, mitte valmis.
-
-## Markus tehnoloogiavaidete kohta
-
-Selles repos ei ole hetkel eraldi implementeeritud S3, BullMQ ega OpenSearch tootmiskasutust. Kui need lisanduvad, tuleb see leht uuendada "Praegu implementeeritud toovood" sektsiooni.
+## Failure handling expectation
+- `success`: draft tuli ilma hoiatusteta
+- `partial`: draft tuli, aga hoiatused vajavad käsitsi kontrolli
+- `unsupported`: failist ei saadud tekstilist extractionit; jätka käsitsi
+- `failed`: extraction jooksis tehniliselt läbi; jätka käsitsi ja kontrolli logisid
