@@ -4,7 +4,8 @@ ChemReg wiki koondab projekti tootevaate, tehnilise hetkeseisu ja demo jaoks olu
 
 ## Navigeerimine
 
-- [Esitlus 2](Esitlus-2.md) - värskem esitlusleht demo-järje ja põhisõnumitega.
+- [Esitlus 3](Esitlus-3.md) - 15 minuti vahe-esitluse jaoks kohandatud struktuur demo, tehnilise osa ja GitHubi projektihaldusega.
+- [Esitlus 2](Esitlus-2.md) - varasem esitlusleht demo-järje ja põhisõnumitega.
 - [Technical overview](Technical-overview.md) - arhitektuur, stack, moodulid ja süsteemi piirid.
 - [Workflows](Workflows.md) - peamised päriselt töötavad kasutajavood ning järgmised sammud.
 - [API and auth status](API-and-auth-status.md) - endpointide, authi ja ligipääsukihtide tegelik seis.
