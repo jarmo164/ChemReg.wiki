@@ -145,6 +145,32 @@ Kõige parem tegevusvoog esitlusel on:
 
 See näitab hästi, kuidas üks sisend liigub läbi mitme mooduli.
 
+### Testid, mida esitluses kirjeldada
+
+Kui mentor küsib, kuidas kvaliteeti kontrollite, räägi testimisest kihtide kaupa:
+
+#### 1. Backend testid
+- backendis on olemas unit ja valitud integration-suunalised testid
+- kaetud on vähemalt kasutajate, chemical producti ja SDS tenant-scope loogika
+- olemas on ka sihitud test SDS PDF extraction parseri jaoks
+
+#### 2. Frontend testid
+- olemas on session handlingu ja API refresh flow testid
+- lisaks kontrollime, et frontend production build läheks läbi
+
+#### 3. Kuidas me teste käivitame
+- backendis käivad testid Gradle kaudu
+- frontendis käivad testid npm test kaudu
+- lokaalselt ja CI-s kontrollime vähemalt buildi ning võtmevoogude testid
+
+#### 4. Aus hetkeseis
+- testikate ei ole veel täielik
+- E2E suite puudub
+- SDS upload -> extract -> review happy path vajab veel tugevamat automaattestimist
+- inventory ja risk workflow testikate on järgmine laienduskoht
+
+See on hea koht rõhutada, et te ei väida testimise kohta rohkem, kui päriselt olemas on.
+
 ---
 
 ## 4. Tehniliselt kõige keerulisem funktsionaalsus — 5 min

@@ -40,7 +40,13 @@ Andmebaasi mõttes on meie jaoks olulised domeenid kasutajad ja autentimine, che
 
 Kui tahame andmebaasimudeleid lühidalt lahti seletada, siis `users` ja `refresh_tokens` katavad autentimise ja sessiooni taastamise. `chemical_products` on meie keskne kemikaalikaardi mudel, millele teised vood toetuvad. `sds_documents` koos failidega seob ühelt poolt originaalse PDF dokumendi ja teiselt poolt struktureeritud SDS info. Ning `sites`, `locations` ja `inventory_items` viivad selle sama andmestiku päris füüsilise kasutuskoha konteksti.
 
-Kui seda hästi ühe voona kokku võtta, siis meie kõige olulisem tehniline tee on: SDS PDF tuleb süsteemi sisse, backend teeb extractionu, frontend eeltäidab mini-SDS vormi, sealt saab kasutaja liikuda edasi GPV preview’sse ja inventuuri konteksti." 
+Kui seda hästi ühe voona kokku võtta, siis meie kõige olulisem tehniline tee on: SDS PDF tuleb süsteemi sisse, backend teeb extractionu, frontend eeltäidab mini-SDS vormi, sealt saab kasutaja liikuda edasi GPV preview’sse ja inventuuri konteksti.
+
+Kui rääkida testimisest, siis me vaatame seda samuti kihtide kaupa. Backendis on meil olemas unit testid ja valitud integration-suunalised testid näiteks kasutajate, chemical producti ja SDS tenant-scope loogika jaoks. Lisaks on olemas sihitud SDS PDF extraction test parseri draft-mappingu jaoks.
+
+Frontendis on olemas session handlingu ja API refresh flow testid ning lisaks kontrollime, et production build läheks läbi. Teste käivitame backendis Gradle kaudu ja frontendis npm test kaudu ning CI-s kontrollime vähemalt buildi ja olulisemaid võtmeteste.
+
+Ausalt tuleb öelda ka see, et testikate ei ole veel täielik. Meil puudub veel korralik E2E suite ning SDS upload -> extract -> review voog vajab veel tugevamat automaattestimist. Sama kehtib inventory ja risk workflow laiema katte kohta." 
 
 ---
 
