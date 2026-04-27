@@ -1,56 +1,67 @@
-# MVP scope split
+# ChemReg MVP
 
-## Pilot-ready MVP
-Must be real before calling ChemReg ready:
-- auth + refresh-token session handling
-- backend RBAC + tenant-scoped access enforcement
-- SDS document list/detail/create/update against persisted data
-- chemical product CRUD with SDS linkage-ready schema
-- site/location/inventory core workflow
-- risk assessment draft/review/approve flow
-- at least one production-usable report or label output
-- CI gates for required tests/builds
-- deploy/runbook + env/secrets + backup basics documented
+See leht koondab toote prioriteedid vastavalt tänasele tegelikule seisule, mitte soovnimekirjale.
 
-## Post-MVP
-- richer inventory automation
-- broader reporting set
-- notifications beyond essential workflow triggers
-- better search UX and indexing improvements
-- stronger audit exploration UI
+## Staatusemudel
 
-## Enterprise-only / deferred by default
-- SSO/SAML/OIDC breadth
-- MFA enforcement
-- external compliance imports
-- advanced full-text search stack
-- object storage hardening beyond MVP contract
-- multi-channel notification system
+- `olemas` - funktsioon on reaalselt kasutatav
+- `osaliselt olemas` - funktsioon töötab baasvoona, aga järgmine kiht on puudu
+- `planeeritud` - funktsioon ei ole veel valmis
 
-## Integration decisions for now
-Mandatory now:
-- Docker-based local/dev path
-- PostgreSQL + Flyway
-- JWT access/refresh token auth
+## Tänane MVP tuum
 
-Deferred until justified by real pilot need:
-- S3/MinIO as hard dependency
-- OpenSearch/Elasticsearch class search infra
-- notification broker/work queue platform
-- SSO/MFA breadth
-- compliance import connectors
+### Kasutajahaldus ja ligipääsud
 
-## MVP searchable/filterable fields
-Even before advanced search, MVP should support filtering on:
-- SDS: product name, supplier, status, revision date, expiry date, CAS preview from composition section
-- Chemical products: name, CAS, EC number, physical state, restricted flag, linked SDS
-- Inventory: site, location, product, status, expiry date, barcode/QR when present
+- login + refresh token flow - `olemas`
+- backend RBAC põhivoogudes - `olemas`
+- täpsem organisatsiooniülene õiguste mudel - `osaliselt olemas`
 
-## Required MVP reports
-- inventory export
-- SDS coverage report
-- risk register export
-- manifest/export basic view
+### Chemical Register
 
-## QR/barcode decision
-QR/barcode is useful but not MVP-blocking unless a specific pilot explicitly requires scanner-based receiving or labeling.
+- chemical product CRUD - `olemas`
+- register kui keskne kemikaalikaardi baas - `olemas`
+
+### SDS haldus
+
+- SDS document create/list/update - `olemas`
+- SDS faili upload / preview / download - `olemas`
+- mini-SDS käsitsi toimetamine - `olemas`
+- tekstipõhine PDF extraction draftiks - `olemas`
+- scanned/OCR-only SDS ingest - `planeeritud`
+
+### GPV / väljundid
+
+- A4 GPV chemical card preview frontendis - `olemas`
+- backendist genereeritav ametlik PDF/report flow - `planeeritud`
+
+### Sites, locations, inventory
+
+- site CRUD - `olemas`
+- hierarchical location CRUD - `olemas`
+- inventory item CRUD - `olemas`
+- inventuuri trendi- ja juhtimisraportid - `planeeritud`
+
+### Risk assessment
+
+- mooduli suund ja koht süsteemis - `osaliselt olemas`
+- täielik riskihinnangu loomise / review / approval voog - `planeeritud`
+
+## Mida saab juba täna demo või piloodi moodi näidata
+
+Kõige usutavam MVP rada on:
+1. login
+2. kemikaalikirje avamine või loomine
+3. SDS kirje loomine
+4. PDF üleslaadimine
+5. extraction draft
+6. mini-SDS käsitsi täpsustamine
+7. GPV preview
+8. inventuuri kirje sidumine asukoha konteksti
+
+## Järgmine kõige väärtuslikum lõik
+
+Kui vaadata mõju vs töömaht, siis järgmised kõrge väärtusega sammud on:
+- scanned PDF / OCR tugi SDS ingestile
+- vähemalt üks backendist genereeritav ametlik dokument
+- tugevam integration + E2E kate põhi happy-pathidele
+- risk assessment päris approval lifecycle

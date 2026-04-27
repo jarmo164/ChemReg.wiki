@@ -1,80 +1,71 @@
 # ChemReg presentation video script (2-4 min)
 
-Siin on ette loetav skript ajastatud plokkides. Iga plokk hoiab sama loogikat: mida raagid ja mida samal ajal naitad, et jutt oleks arusaadav nii tehnilisele kui mitte-tehnilisele kuulajale.
+Siin on värskendatud esitlusskript, mis peegeldab tänast tegelikku `test` haru seisu.
 
-## Pohiskript: 2-3 min
+## Põhiskript: 2-3 min
 
-### 0:00-0:20 - Sissejuhatus
+### 0:00-0:20 — Sissejuhatus
 
-Raagi:
-"ChemReg aitab organisatsioonidel hoida kemikaaliohutuse infot uhes kohas, et inimeste toopaev oleks turvalisem ja otsused kindlamad. Meie eesmarg ei ole lihtsalt uus tarkvara, vaid selgem tooprotsess: kes mida kasutab, millised riskid on teada ja kus on alati viimane usaldusvaarne info."
+Räägi:
+"ChemReg aitab organisatsioonidel hallata kemikaaliohutuse infot ühes süsteemis, et SDS-id, kemikaaliregister, inventuur ja ohutusvaated ei oleks enam eri failides laiali. Eesmärk ei ole lihtsalt uus tarkvara, vaid selgem ja usaldusväärsem töövoog."
 
-Naita:
-- Rakenduse avaleht voi login vaade.
-- Luhike peatus projekti nimel ja peamisel navigeerimisel.
+Näita:
+- login või avaleht
+- peamist navigeerimist
 
-### 0:20-0:45 - Probleem ja vaartus
+### 0:20-0:45 — Probleem ja väärtus
 
-Raagi:
-"Praegu on paljudes meeskondades kemikaalidega seotud info killustatud eri failidesse, meilidesse ja tabelitesse. See teeb nii igapaevase too aeglasemaks kui ka auditi- ja vastutuskoha segasemaks. ChemReg koondab selle koik uhte voogu, nii et juhtkond naeb tervikpilti, ohutusspetsialist saab usaldada andmete ajakohasust ja tavakasutaja leiab vajaliku info kiiresti."
+Räägi:
+"Paljudes organisatsioonides on kemikaalidega seotud info killustatud tabelitesse, meilidesse ja PDF-idesse. See teeb igapäevase töö aeglasemaks ja vastutuse hägusamaks. ChemReg koondab need andmed ühte kohta, et oluline info oleks leitav, jälgitav ja päriselt kasutatav."
 
-Naita:
-- Dashboard vaade.
-- Korgtaseme moodulid menyy peal: Dashboard, Chemical Register, SDS Management, Risk Assessments.
+Näita:
+- Dashboard
+- menüü mooduleid: Chemical Register, SDS Management, Inventory
 
-### 0:45-1:25 - Hetkeseisu demo (mis on tana reaalselt olemas)
+### 0:45-1:35 — SDS Management kui keskne demo
 
-Raagi:
-"Tanaseks on meil olemas toimiv rakenduse pohistruktuur: sisse logimine, avaleht ja peamiste moodulite liikumistee. See tahendab, et kasutaja saab juba aru, kuidas register, SDS haldus ja riskihinnangud hakkavad tervikuna koos tootama. Taustal on backendis olemas peamised teenused kasutajate ja kemikaaliandmete haldamiseks, ehk andmete salvestamine ja muutmine toimib juba kontrollitult."
+Räägi:
+"Täna on üks tugevamaid vooge SDS Management. Kasutaja saab luua SDS kirje, laadida üles originaalse tarnija PDF-i, lasta süsteemil tekstipõhisest failist vajalik info välja võtta ning seejärel kontrollida ja parandada mini-SDS vormi. See tähendab, et süsteem aitab sisestust kiirendada, aga jätab lõpliku kontrolli inimesele."
 
-Naita:
-- Login -> Dashboard liikumine.
-- Liigu lehtedele `Chemical Register`, `SDS Management`, `Risk Assessments`.
-- Naidata backend API olemasolu Swaggeris: `/swagger-ui.html`.
+Näita:
+- SDS list
+- SDS detail / dialoog
+- faili upload
+- extraction tulemus
+- mini-SDS väljad
 
-### 1:25-1:55 - Tehniline ausus (mis on pooleli)
+### 1:35-1:55 — Seos teiste moodulitega
 
-Raagi:
-"Oluline on ausalt valja oelda, mis on veel teel. Login on juba backendi `/api/auth/login` endpointiga uhendatud, aga sessiooni/tokeni mudel on veel lihtsustatud ja vajab tugevamat terviklahendust. Samuti on automaattestide maht veel algtasemel, mis tahendab, et enne iga suuremat juurutust teeme sihikindla parandusringi, et kvaliteet oleks stabiilne ja prognoositav."
+Räägi:
+"Sama andmevoog ei jää ainult SDS vaatesse. Kemikaalikaardid, inventuur ja GPV preview toetuvad samale põhiloogikale. Nii liigub info ühest kohast edasi kasutatavasse ohutusvaatesse, mitte ei jää lihtsalt failihoidlasse kinni."
 
-Naita:
-- Login vaade + wiki viide auth kitsaskohtadele.
-- Wiki lehed: `API-and-auth-status` ja `Testing-status`.
+Näita:
+- chemical register
+- GPV chemical card preview
+- inventory register
 
-### 1:55-2:20 - Arhitektuur ja kaivitus
+### 1:55-2:20 — Tehniline pilt
 
-Raagi:
-"Tehniline arhitektuur on tahtlikult lihtne ja hooldatav: eraldi kasutajaliides, eraldi serveriloogika ja eraldi andmebaas. Praktikas annab see meile paindlikkuse uuendusi teha ilma, et kogu systeem korraga katki laheks. Kaivitamine on automatiseeritud Docker Compose'i ja GitHub Actionsi kaudu, mis teeb keskkondade halduse meeskonnale oluliselt selgemaks."
+Räägi:
+"Tehniliselt on lahendus hoitud sihilikult lihtsa ja hooldatavana: React frontend, Spring Boot backend ja PostgreSQL. Lokaalne jooks käib Docker Compose'iga ning deploy toimub GitHub Actionsi kaudu `test` harule."
 
-Naita:
-- `docker-compose.yaml` kiire avamine.
-- `.github/workflows/deploy.yml` trigger `push` harule `dev`.
+Näita:
+- `docker-compose.yaml`
+- `.github/workflows/deploy.yml`
+- Swagger UI
 
-### 2:20-2:45 - Jargmised sammud ja lopp
+### 2:20-2:45 — Ausus ja järgmised sammud
 
-Raagi:
-"Jargmises etapis viime kokku kasutaja sisselogimise lopliku taustaloogikaga, laiendame testide ulatust ja viime MVP peamised toovoogud tootmisvalmis tasemele. Kui need sammud on tehtud, muutub kemikaaliohutuse haldus organisatsioonis oluliselt selgemaks: vaiksem otsingukulu, parem jalgitavus ja kindlam tooprotsess igale rollile."
+Räägi:
+"Oluline on ka ausus. Tekstipõhiste PDF-ide extraction töötab juba täna, kuid scanned/OCR-only failid on järgmine samm. Samuti vajab süsteem veel tugevamat integration- ja E2E testikatet ning risk assessment moodul ootab oma täielikku approval lifecycle'i."
 
-Naita:
-- README wiki navigeerimise plokk.
-- Wiki lehed `Workflows` ja `MVP`.
+Näita:
+- wiki lehed `Workflows`, `MVP`, `API-and-auth-status`
 
-## Valikuline pikendus (+45-75 s)
+## Kiire kontrollnimekiri enne demo salvestust
 
-### 2:45-3:30 - Tehniline lisaplokk
-
-Raagi:
-"Kui on aega natuke pikemalt avada, siis meie fookus pikeneb kolmele liinile. Esiteks viime autentimise koigis API kohtades samale tasemele, et ligipaas oleks uhtne ja turvaline. Teiseks tostame testiautomaatika PR tasemele, et probleemid tuleksid valja enne juurutust. Kolmandaks viime SDS ja riskihinnangute moodulid prototyybi staatusest reaalseks igapaevaseks toovahendiks."
-
-Naita:
-- `API-and-auth-status` lehe planeeritud jaotised.
-- `Testing-status` minimaalse testibaasi soovitused.
-- `MVP` prioriteetide maatriks.
-
-## Esitluse kontrollnimekiri
-
-- Ava enne salvestust frontend ja backend voi valmista ette stabiilsed demoekraanitabid.
-- Harjuta iga `Raagi` ploki teksti taislausetena, et kogu voog kestaks 2-4 minutit rahulikus tempos.
-- Hoia Swagger tab avatuna, et toestada lihtsalt "mis on juba toos" osa.
-- Utle pooleli punktid ausalt valja lihtsas keeles: autentimise loplik uhendus, testide laiendamine, MVP voogude valmimine.
-- Loppeta alati sama mustriga: mida teeme jargmisena, kellele see vaartust loob ja mis parast seda organisatsioonis paremaks muutub.
+- backend ja frontend peavad üleval olema
+- logi sisse toimiva kasutajaga
+- hoia valmis vähemalt üks SDS PDF demo jaoks
+- ava enne esitlust tabs: SDS Management, GPV preview, Inventory, Swagger
+- kui tahad lühemat versiooni, keskendu SDS flow + GPV preview + üks lause inventuuri kohta
