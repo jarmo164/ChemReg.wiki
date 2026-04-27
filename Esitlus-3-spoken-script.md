@@ -38,6 +38,8 @@ Runtime poolel kasutame Docker Compose’i, mis tõstab üles frontendi, backend
 
 Andmebaasi mõttes on meie jaoks olulised domeenid kasutajad ja autentimine, chemical products, sds documents ja failid, sites ja locations, inventory items ning refresh tokenid. Ehk süsteem ei ole lihtsalt failide hoidla, vaid seotud domeenimudeliga rakendus.
 
+Kui tahame andmebaasimudeleid lühidalt lahti seletada, siis `users` ja `refresh_tokens` katavad autentimise ja sessiooni taastamise. `chemical_products` on meie keskne kemikaalikaardi mudel, millele teised vood toetuvad. `sds_documents` koos failidega seob ühelt poolt originaalse PDF dokumendi ja teiselt poolt struktureeritud SDS info. Ning `sites`, `locations` ja `inventory_items` viivad selle sama andmestiku päris füüsilise kasutuskoha konteksti.
+
 Kui seda hästi ühe voona kokku võtta, siis meie kõige olulisem tehniline tee on: SDS PDF tuleb süsteemi sisse, backend teeb extractionu, frontend eeltäidab mini-SDS vormi, sealt saab kasutaja liikuda edasi GPV preview’sse ja inventuuri konteksti." 
 
 ---

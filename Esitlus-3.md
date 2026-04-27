@@ -106,6 +106,37 @@ Olulised domeenisuunad, mida tasub välja tuua:
 
 Kui tahad skeemi näidata, ava migratsioonide loetelu või ERD/diagramm, kui see teil olemas on.
 
+### Andmebaasimudelid, mida esitluses kirjeldada
+
+Ära jää lihtsalt tabelite nimede ette lugemisse kinni. Parem on seletada mudelid äriloogika järgi:
+
+#### 1. `users` ja `refresh_tokens`
+- `users` hoiab kasutajakontosid, rolle ja ligipääsu alust
+- `refresh_tokens` toetab sessiooni taastamist ja pikemat sisselogitud olekut
+- need kaks mudelit katavad authi ja turvalise sessioonihalduse baasi
+
+#### 2. `chemical_products`
+- see on keskne kemikaalikaardi mudel
+- siia koondub kemikaali põhikirjeldus ja metadata
+- teised moodulid, nagu SDS ja inventuur, toetuvad sellele kirjele
+
+#### 3. `sds_documents` ja nendega seotud failid
+- SDS dokument ei ole ainult tekstivorm, vaid seotud ka päris originaalfailiga
+- mudel eristab dokumenti ennast ja selle küljes olevat faili
+- see võimaldab hoida alles originaalse PDF-i ning samal ajal salvestada struktureeritud mini-SDS andmeid
+
+#### 4. `sites`, `locations`, `inventory_items`
+- `sites` kirjeldavad suuremat üksust või objekti
+- `locations` loovad hierarhia nende sees
+- `inventory_items` seovad konkreetse kemikaali reaalse asukoha, koguse ja olekuga
+- see on oluline, sest süsteem ei halda ainult dokumente, vaid päris füüsilist kasutuskonteksti
+
+#### 5. Miks see mudel on mõistlik
+- auth on eraldatud oma loogikasse
+- kemikaal on keskne tuumobjekt
+- SDS on seotud nii failihalduse kui struktureeritud andmetega
+- inventuur lisab füüsilise maailma mõõtme
+
 ### Voodiagrammi mõte
 
 Kõige parem tegevusvoog esitlusel on:
