@@ -63,10 +63,10 @@ Näita:
 - branchide vaade: `main`, `dev`, `test`
 - issue'd või project/backlog vaade
 
-### 3:20–3:50 — Tiimi protsess + aus hetk
+### 3:20–3:50 — Tiimi protsess
 
 Räägi:
-"Meie töökorraldusel oli ka kindel rütm. Teisipäeviti tegime mentoriga retro-tüüpi ülevaateid, neljapäeviti tegime tiimi sees sprindi planeerimist ning lisaks olime tihti ühises kõnes, et jooksvaid tehnilisi ja projektiga seotud küsimusi kiiresti lahendada. Ja oluline on öelda ausalt ka piirid: tekstipõhiste SDS PDF-ide assistive extraction töötab juba täna, aga scanned või OCR-only failid ei ole veel sama hästi toetatud. Samuti ei ole risk assessmenti approval lifecycle, ametlik backend-generated report flow ja täielik E2E testikate veel valmis." 
+"Meie töökorraldusel oli ka kindel rütm. Teisipäeviti tegime mentoriga retro-tüüpi ülevaateid, neljapäeviti tegime tiimi sees sprindi planeerimist ning lisaks olime tihti ühises kõnes, et jooksvaid tehnilisi ja projektiga seotud küsimusi kiiresti lahendada. Selle kõrvale hoidsime ka tehnilise töövoo selgena: SDS extraction toetab praegu tekstipõhiseid PDF-e ning edasi liikusime etapiviisiliselt järgmiste moodulite ja kvaliteediparanduste suunas." 
 
 Näita:
 - issue'd / backlog / GitHub project vaade
@@ -78,7 +78,7 @@ Näita:
 2. 0:45–2:15 — SDS upload + extraction + mini-SDS review
 3. 2:15–2:45 — seos Chemical Registeri / Inventory / GPV-ga
 4. 2:45–3:20 — tehniline stack + GitHub töökorraldus
-5. 3:20–3:50 — tiimi protsess + ausad piirid
+5. 3:20–3:50 — tiimi protsess
 6. 3:50–4:00 — lühike kokkuvõte
 
 ## 30–45 sek valmis jutublokk tiimi töökorralduse kohta
