@@ -1,71 +1,89 @@
-# ChemReg presentation video script (2-4 min)
+# ChemReg presentation video script (4 min)
 
-Siin on värskendatud esitlusskript, mis peegeldab tänast tegelikku `test` haru seisu.
+See versioon on ajakohastatud vastavalt ChemRegi tänasele päris seisule `test` harus ja eeldab, et demo kestab umbes 4 minutit ning sisaldab kindlasti ühe SDS faili üleslaadimist.
 
-## Põhiskript: 2-3 min
+## Põhiskript: 4 min
 
-### 0:00-0:20 — Sissejuhatus
+### 0:00–0:20 — Sissejuhatus
 
 Räägi:
-"ChemReg aitab organisatsioonidel hallata kemikaaliohutuse infot ühes süsteemis, et SDS-id, kemikaaliregister, inventuur ja ohutusvaated ei oleks enam eri failides laiali. Eesmärk ei ole lihtsalt uus tarkvara, vaid selgem ja usaldusväärsem töövoog."
+"ChemReg aitab organisatsioonidel hallata kemikaalidega seotud infot ühes süsteemis, et SDS-id, kemikaaliregister, inventuur ja ohutusega seotud töövood ei oleks enam Excelites, meilides ja eraldi PDF-ides laiali. Eesmärk ei ole lihtsalt uus kasutajaliides, vaid päris kasutatav ja jälgitav töövoog." 
 
 Näita:
-- login või avaleht
-- peamist navigeerimist
+- login vaade või dashboard
+- peamine navigeerimine
 
-### 0:20-0:45 — Probleem ja väärtus
+### 0:20–0:45 — Probleem ja väärtus
 
 Räägi:
-"Paljudes organisatsioonides on kemikaalidega seotud info killustatud tabelitesse, meilidesse ja PDF-idesse. See teeb igapäevase töö aeglasemaks ja vastutuse hägusamaks. ChemReg koondab need andmed ühte kohta, et oluline info oleks leitav, jälgitav ja päriselt kasutatav."
+"Praktikas tekib kemikaaliohutuses tihti probleem sellest, et üks info on SDS-is, teine laoseisus, kolmas kuskil failikaustas. See teeb töö aeglaseks ja auditid ebamugavaks. ChemRegi mõte on koondada see info ühte süsteemi, kus andmed on leitavad, seotud ja edasi kasutatavad." 
 
 Näita:
-- Dashboard
-- menüü mooduleid: Chemical Register, SDS Management, Inventory
+- dashboardi summary kaardid ja urgent alerts
+- menüü mooduleid: Chemical Register, SDS Management, Inventory Register
 
-### 0:45-1:35 — SDS Management kui keskne demo
+### 0:45–2:15 — Keskne demo: SDS upload + extraction
 
 Räägi:
-"Täna on üks tugevamaid vooge SDS Management. Kasutaja saab luua SDS kirje, laadida üles originaalse tarnija PDF-i, lasta süsteemil tekstipõhisest failist vajalik info välja võtta ning seejärel kontrollida ja parandada mini-SDS vormi. See tähendab, et süsteem aitab sisestust kiirendada, aga jätab lõpliku kontrolli inimesele."
+"Selle demo kõige olulisem osa on SDS Management, sest siin on näha päris töövoog algusest lõpuni. Me loome või avame SDS kirje, laeme üles tarnija originaalse SDS PDF faili, käivitame extraction'i ning kasutame saadud drafti mini-SDS vormi eeltäitmiseks. See on oluline, sest süsteem ei asenda kasutajat pimesi, vaid aitab kiiremini kvaliteetse tulemuseni jõuda." 
 
 Näita:
-- SDS list
-- SDS detail / dialoog
-- faili upload
-- extraction tulemus
-- mini-SDS väljad
+- SDS list või detailvaade
+- uue või olemasoleva SDS kirje avamine
+- ühe SDS PDF faili üleslaadimine
+- extraction käivitamine
+- extraction tulemus koos drafti või hoiatustega
+- mini-SDS editor
+- sama faili preview või download
 
-### 1:35-1:55 — Seos teiste moodulitega
+Rõhuta demo ajal eraldi:
+- originaal PDF jääb süsteemi alles
+- extraction on assistive, mitte automaatselt usaldatud lõppvastus
+- kasutaja kontrollib ja parandab vajadusel käsitsi
+
+### 2:15–2:45 — Seos teiste moodulitega
 
 Räägi:
-"Sama andmevoog ei jää ainult SDS vaatesse. Kemikaalikaardid, inventuur ja GPV preview toetuvad samale põhiloogikale. Nii liigub info ühest kohast edasi kasutatavasse ohutusvaatesse, mitte ei jää lihtsalt failihoidlasse kinni."
+"See voog ei lõpe ainult SDS kirje salvestamisega. Sama info toetab chemical producti andmeid, inventuuri ning GPV chemical card preview'd. Ehk süsteem ei ole lihtsalt failide hoidla, vaid seotud andmevoog, kus üks sisestus teenindab mitut järgmist kasutuskohta." 
 
 Näita:
-- chemical register
-- GPV chemical card preview
-- inventory register
+- Chemical Register
+- Inventory Register
+- GPV A4 chemical card preview
 
-### 1:55-2:20 — Tehniline pilt
+### 2:45–3:20 — Tehniline pilt
 
 Räägi:
-"Tehniliselt on lahendus hoitud sihilikult lihtsa ja hooldatavana: React frontend, Spring Boot backend ja PostgreSQL. Lokaalne jooks käib Docker Compose'iga ning deploy toimub GitHub Actionsi kaudu `test` harule."
+"Tehniliselt on ChemReg ehitatud klassikalise ja hooldatava stacki peale: React 19 frontend, Spring Boot 4 backend ja PostgreSQL 17 andmebaas. Lokaalne jooks käib Docker Compose'iga, API on nähtav Swaggeris ning deploy path on seotud GitHub Actionsiga." 
 
 Näita:
 - `docker-compose.yaml`
-- `.github/workflows/deploy.yml`
 - Swagger UI
+- GitHub Actions workflow või repo vaade
 
-### 2:20-2:45 — Ausus ja järgmised sammud
+### 3:20–3:50 — Aus hetk: mis on valmis ja mis veel mitte
 
 Räägi:
-"Oluline on ka ausus. Tekstipõhiste PDF-ide extraction töötab juba täna, kuid scanned/OCR-only failid on järgmine samm. Samuti vajab süsteem veel tugevamat integration- ja E2E testikatet ning risk assessment moodul ootab oma täielikku approval lifecycle'i."
+"Oluline on öelda ausalt ka piirid. Tekstipõhiste SDS PDF-ide assistive extraction töötab juba täna, aga scanned või OCR-only failid ei ole veel sama hästi toetatud. Samuti ei ole risk assessmenti approval lifecycle, ametlik backend-generated report flow ja täielik E2E testikate veel valmis. Ehk tegemist ei ole enam lihtsalt prototüübiga, kuid pilot-ready lati jaoks on mõned olulised sammud veel teha." 
 
 Näita:
-- wiki lehed `Workflows`, `MVP`, `API-and-auth-status`
+- wiki lehed `Workflows`, `MVP`, `Testing-status`, `API-and-auth-status`
 
-## Kiire kontrollnimekiri enne demo salvestust
+## Soovitatud 4 minuti jaotus
 
-- backend ja frontend peavad üleval olema
+1. 0:00–0:45 — probleem + väärtus
+2. 0:45–2:15 — SDS upload + extraction + mini-SDS review
+3. 2:15–2:45 — seos Chemical Registeri / Inventory / GPV-ga
+4. 2:45–3:20 — tehniline stack
+5. 3:20–3:50 — ausad piirid
+6. 3:50–4:00 — lühike kokkuvõte
+
+## Kiire kontrollnimekiri enne salvestust
+
+- backend, frontend ja andmebaas peavad üleval olema
 - logi sisse toimiva kasutajaga
-- hoia valmis vähemalt üks SDS PDF demo jaoks
-- ava enne esitlust tabs: SDS Management, GPV preview, Inventory, Swagger
-- kui tahad lühemat versiooni, keskendu SDS flow + GPV preview + üks lause inventuuri kohta
+- hoia valmis vähemalt üks tekstipõhine SDS PDF demo jaoks
+- ava enne salvestust tabs: Dashboard, SDS Management, Chemical Register, Inventory Register, Swagger
+- kontrolli, et extraction demo fail oleks tekstipõhine, mitte scanned PDF
+- SDS upload peab seekord kindlasti live'is läbi tehtud saama
+- kui extraction venib, siis tee upload ikkagi live'is ära ja pärast näita olemasolevat SDS kirjet koos mini-SDS + GPV preview tulemusega
