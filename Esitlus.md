@@ -207,6 +207,9 @@ See tasub eraldi slaidina või vähemalt ühe selge jutupunktina välja tuua:
 Hea lühike esitlusversioon:
 "Kasutasime GitHubi nii koodi kui tööde haldamiseks. Meil olid eraldi `main`, `dev` ja `test` branchid ning `test` branch oli ühendatud live serveriga, et saaksime GitHub Actionsi kaudu värsked muudatused kiiresti üles. Issue'd panime kirja, jagasime tiimis laiali ja automatiseerimise poole hoidsime GitHub Actionsis. Töö rütm oli selline, et teisipäeviti tegime mentoriga retro-formaadis ülevaate ja neljapäeviti oma tiimi sprindi planeerimise. Lisaks lahendasime jooksvaid teemasid väga tihti ühises kõnes."
 
+### 30–45 sek valmis jutublokk
+
+"Tiimi töökorralduses kasutasime GitHubi keskse tööriistana. Meil olid eraldi main, dev ja test branchid ning test branch oli ühendatud live serveriga, et saaksime GitHub Actionsi kaudu värsked muudatused kiiresti deployda ja kontrollida. Tööülesanded panime kirja issue'dena, jagasime need tiimi vahel laiali ja jälgisime edenemist GitHubis. Töö rütm oli selline, et teisipäeviti tegime mentoriga retro-tüüpi ülevaate ja neljapäeviti oma tiimi sprindi planeerimise. Lisaks olime tihti ühises kõnes, et jooksvaid tehnilisi ja projektiga seotud küsimusi kiiresti lahendada."
 ### 3. PR / commit kvaliteet
 Näidake 2–4 head commitit, näiteks:
 - `feat: add mini sds pdf generation flow`

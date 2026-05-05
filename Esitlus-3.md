@@ -292,6 +292,9 @@ Lisa slaidile või räägi GitHubi vaate kõrval ka lühidalt tiimi protsessist:
 Hea lühiformulatsioon esitlusel:
 "Kasutasime GitHubi nii koodi kui ülesannete haldamiseks. Meil olid eraldi `main`, `dev` ja `test` branchid ning `test` branch oli seotud live serveriga, et saaksime GitHub Actionsi kaudu värsked muudatused kiiresti üles. Issue'd panime kirja, jagasime tiimis laiali ja jooksva automatiseerimise poole hoidsime GitHub Actionsis. Rütm oli selline, et teisipäeviti tegime mentoriga retro-formaadis ülevaate ja neljapäeviti planeerisime tiimi sees järgmise sprindi. Lisaks lahendasime jooksvaid teemasid väga tihti ühises kõnes."
 
+### 30–45 sek valmis jutublokk
+
+"Tiimi töökorralduses kasutasime GitHubi keskse tööriistana. Meil olid eraldi main, dev ja test branchid ning test branch oli ühendatud live serveriga, et saaksime GitHub Actionsi kaudu värsked muudatused kiiresti deployda ja kontrollida. Tööülesanded panime kirja issue'dena, jagasime need tiimi vahel laiali ja jälgisime edenemist GitHubis. Töö rütm oli selline, et teisipäeviti tegime mentoriga retro-tüüpi ülevaate ja neljapäeviti oma tiimi sprindi planeerimise. Lisaks olime tihti ühises kõnes, et jooksvaid tehnilisi ja projektiga seotud küsimusi kiiresti lahendada."
 #### 5. Mentori jaoks oluline kontrollpunkt
 Kui küsitakse protsessi kohta, too välja:
 - kasutate feature branche
