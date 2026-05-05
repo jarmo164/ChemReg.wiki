@@ -189,8 +189,23 @@ Kui teil on issue’d olemas, näidake:
 - mida te võtsite sprinti
 - mis on tehtud
 - mis on veel lahti
+- kuidas issue'd jagunesid tiimiliikmete vahel
 
 Kui kasutate OpenSpeci või backlog-faile, näidake ka seda kui tehnilist planeerimiskihi osa.
+
+### 2.1 Tiimi töökorraldus
+See tasub eraldi slaidina või vähemalt ühe selge jutupunktina välja tuua:
+- repo ja koodihaldus käisid GitHubis
+- töövoos kasutasite eraldi `main`, `dev` ja `test` branche
+- `test` branch oli ühendatud live serveriga, et saaksite GitHub Actionsi kaudu värskemad muudatused kiiresti deployda
+- ülesanded koostasite issue'dena ja jagasite need tiimi vahel laiali
+- automatiseerimise ja deploy poolel kasutasite GitHub Actionsit
+- teisipäeviti toimusid mentoriga retro-tüüpi kohtumised
+- neljapäeviti oli tiimi sisene sprindi planeerimine
+- lisaks olite tihti ühises kõnes ja lahendasite jooksvalt projektiga seotud küsimusi
+
+Hea lühike esitlusversioon:
+"Kasutasime GitHubi nii koodi kui tööde haldamiseks. Meil olid eraldi `main`, `dev` ja `test` branchid ning `test` branch oli ühendatud live serveriga, et saaksime GitHub Actionsi kaudu värsked muudatused kiiresti üles. Issue'd panime kirja, jagasime tiimis laiali ja automatiseerimise poole hoidsime GitHub Actionsis. Töö rütm oli selline, et teisipäeviti tegime mentoriga retro-formaadis ülevaate ja neljapäeviti oma tiimi sprindi planeerimise. Lisaks lahendasime jooksvaid teemasid väga tihti ühises kõnes."
 
 ### 3. PR / commit kvaliteet
 Näidake 2–4 head commitit, näiteks:
@@ -258,7 +273,8 @@ Kui teete slaide, piisab umbes sellisest komplektist:
 4. **SDS ingestion flow diagramm**
 5. **Deep dive: parser + review-first UX + authz**
 6. **GitHub/project management**
-7. **Mis valmis / mis järgmine**
+7. **Tiimi töökorraldus ja sprint rhythm**
+8. **Mis valmis / mis järgmine**
 
 ---
 
@@ -281,6 +297,7 @@ Kui teete slaide, piisab umbes sellisest komplektist:
 - kas issue’d / ülesanded on nähtavad
 - kas tiimiliikmete panus on tõendatav
 - kas commitid on loogiliselt loetavad
+- kas oskate 20–30 sekundiga selgitada oma töökorralduse rütmi
 
 ---
 

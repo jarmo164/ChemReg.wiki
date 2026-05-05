@@ -51,22 +51,25 @@ Näita:
 - Inventory Register
 - GPV A4 chemical card preview
 
-### 2:45–3:20 — Tehniline pilt
+### 2:45–3:20 — Tehniline pilt ja töökorraldus
 
 Räägi:
-"Tehniliselt on ChemReg ehitatud klassikalise ja hooldatava stacki peale: React 19 frontend, Spring Boot 4 backend ja PostgreSQL 17 andmebaas. Lokaalne jooks käib Docker Compose'iga, API on nähtav Swaggeris ning deploy path on seotud GitHub Actionsiga." 
+"Tehniliselt on ChemReg ehitatud klassikalise ja hooldatava stacki peale: React 19 frontend, Spring Boot 4 backend ja PostgreSQL 17 andmebaas. Meie töövoos olid eraldi `main`, `dev` ja `test` branchid. `test` branch oli lõpuks ühendatud ka live serveriga, nii et saime GitHub Actionsi kaudu värskemad muudatused sinna kiiresti üles tõmmata ja läbi proovida. Lokaalne jooks käib Docker Compose'iga, API on nähtav Swaggeris ning automatiseerimise ja deploy poole hoidsime GitHub Actionsis. Töökorralduses kasutasime GitHubi nii repo kui ülesannete haldamiseks: issue'd panime kirja, jagasime need tiimis laiali ning liikusime edasi kindla rütmiga." 
 
 Näita:
 - `docker-compose.yaml`
 - Swagger UI
 - GitHub Actions workflow või repo vaade
+- branchide vaade: `main`, `dev`, `test`
+- issue'd või project/backlog vaade
 
-### 3:20–3:50 — Aus hetk: mis on valmis ja mis veel mitte
+### 3:20–3:50 — Tiimi protsess + aus hetk
 
 Räägi:
-"Oluline on öelda ausalt ka piirid. Tekstipõhiste SDS PDF-ide assistive extraction töötab juba täna, aga scanned või OCR-only failid ei ole veel sama hästi toetatud. Samuti ei ole risk assessmenti approval lifecycle, ametlik backend-generated report flow ja täielik E2E testikate veel valmis. Ehk tegemist ei ole enam lihtsalt prototüübiga, kuid pilot-ready lati jaoks on mõned olulised sammud veel teha." 
+"Meie töökorraldusel oli ka kindel rütm. Teisipäeviti tegime mentoriga retro-tüüpi ülevaateid, neljapäeviti tegime tiimi sees sprindi planeerimist ning lisaks olime tihti ühises kõnes, et jooksvaid tehnilisi ja projektiga seotud küsimusi kiiresti lahendada. Ja oluline on öelda ausalt ka piirid: tekstipõhiste SDS PDF-ide assistive extraction töötab juba täna, aga scanned või OCR-only failid ei ole veel sama hästi toetatud. Samuti ei ole risk assessmenti approval lifecycle, ametlik backend-generated report flow ja täielik E2E testikate veel valmis." 
 
 Näita:
+- issue'd / backlog / GitHub project vaade
 - wiki lehed `Workflows`, `MVP`, `Testing-status`, `API-and-auth-status`
 
 ## Soovitatud 4 minuti jaotus
@@ -74,8 +77,8 @@ Näita:
 1. 0:00–0:45 — probleem + väärtus
 2. 0:45–2:15 — SDS upload + extraction + mini-SDS review
 3. 2:15–2:45 — seos Chemical Registeri / Inventory / GPV-ga
-4. 2:45–3:20 — tehniline stack
-5. 3:20–3:50 — ausad piirid
+4. 2:45–3:20 — tehniline stack + GitHub töökorraldus
+5. 3:20–3:50 — tiimi protsess + ausad piirid
 6. 3:50–4:00 — lühike kokkuvõte
 
 ## Kiire kontrollnimekiri enne salvestust

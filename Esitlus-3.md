@@ -277,12 +277,29 @@ Kõige parem on, kui iga tiimiliige näitab 1-2 konkreetset asja:
 - mis issue/PR tema tegi
 - mis funktsionaalsus sealt tuli
 
-#### 4. Mentori jaoks oluline kontrollpunkt
+#### 4. Tiimi töökorraldus
+Lisa slaidile või räägi GitHubi vaate kõrval ka lühidalt tiimi protsessist:
+
+- repo ja koodihaldus käisid GitHubis
+- töövoos kasutasime eraldi `main`, `dev` ja `test` branche
+- `test` branch oli ühendatud live serveriga, et saaks GitHub Actionsi kaudu värsked muudatused kiiresti deployda
+- ülesanded koostasime issue'dena ja jagasime need tiimi vahel laiali
+- automatiseerimise/deploy poolel kasutasime GitHub Actionsit
+- teisipäeviti olid retro-tüüpi kohtumised koos mentoriga
+- neljapäeviti tegime tiimi sees sprindi planeerimist
+- lisaks olime tihti ühises kõnes ja lahendasime jooksvalt projektiga seotud tehnilisi või korralduslikke küsimusi
+
+Hea lühiformulatsioon esitlusel:
+"Kasutasime GitHubi nii koodi kui ülesannete haldamiseks. Meil olid eraldi `main`, `dev` ja `test` branchid ning `test` branch oli seotud live serveriga, et saaksime GitHub Actionsi kaudu värsked muudatused kiiresti üles. Issue'd panime kirja, jagasime tiimis laiali ja jooksva automatiseerimise poole hoidsime GitHub Actionsis. Rütm oli selline, et teisipäeviti tegime mentoriga retro-formaadis ülevaate ja neljapäeviti planeerisime tiimi sees järgmise sprindi. Lisaks lahendasime jooksvaid teemasid väga tihti ühises kõnes."
+
+#### 5. Mentori jaoks oluline kontrollpunkt
 Kui küsitakse protsessi kohta, too välja:
 - kasutate feature branche
 - merge history on nähtav
 - deploy käib eraldi vooluga
 - aktiivne töö ei käi ainult `main` peal
+- issue'd olid jagatud tiimiliikmete vahel, mitte ei olnud ainult üks ühine tegemata tööde nimekiri
+- töökorraldusel oli regulaarne rütm: mentoriga retro + tiimi sisene sprint planning
 
 ---
 
@@ -297,6 +314,7 @@ Kui te ei tee klassikalisi slaide, siis see järjekord töötab hästi ka wiki/t
 5. `MVP.md`
 6. repo branch/PR vaade
 7. backlog / issues
+8. tiimi töökorralduse slaid või GitHub Projects / issue vaade
 
 ---
 
@@ -312,9 +330,15 @@ Näita päris live-demot, mitte ainult pilte.
 - PostgreSQL sobib relatsioonilise ohutus- ja registriandmestiku jaoks
 
 ### 3. Kas projektihaldus on korras?
-Näita branche, PR-e, backlogi, commit history't.
+Näita branche, PR-e, backlogi, issue'sid, commit history't ja võimalusel ka GitHub Projecti vaadet.
 
-### 4. Kas iga liikme panus on nähtav?
+### 4. Kas tiimi töökorraldus on usutav?
+Too välja kindel töötsükkel:
+- teisipäevane mentoriga retro
+- neljapäevane tiimisisene sprindi planeerimine
+- jooksvad ühiskõned probleemide lahendamiseks
+
+### 5. Kas iga liikme panus on nähtav?
 Valmistage ette enne esitlust konkreetsed näited inimese kaupa.
 
 ---
